@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Green City Paradox · Kelompok 4 PL4016</title>
+<meta name="description" content="Ketimpangan manfaat pendinginan RTH dan kerentanan panas di Surabaya. Analisis Kelompok 4, PL4016 Analitika dan Informatika Perkotaan, ITB 2026.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+
+<div class="rail" aria-hidden="true"><span class="rail-mark" id="railMark"></span></div>
+
+<header class="topbar">
+  <a class="brand" href="#top">
+    <svg class="brand-mark" viewBox="0 0 20 20" aria-hidden="true"><rect x="1" y="1" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="10" cy="10" r="3.5" fill="var(--heat)"/></svg>
+    <span>Green City Paradox</span>
+  </a>
+  <span class="topbar-meta">Kelompok 4 · PL4016 ITB</span>
+  <a class="topbar-link" href="assets/slide-kelompok-4.pdf">Slide PDF</a>
+  <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="toc">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    <span>Daftar isi</span>
+  </button>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="top" data-chapter="0">
+  <div class="hero-text">
+    <p class="kicker">The Green City Paradox</p>
+    <h1>Surabaya makin hijau, tetapi sejuknya belum merata</h1>
+    <p class="lede">Kami memetakan suhu permukaan 2015–2025, mengukur seberapa jauh RTH mendinginkan sekitarnya, dan menghitung siapa yang tinggal di dalam jangkauan itu. Hasilnya, hanya 1 dari 3 warga tinggal di zona sejuk RTH publik</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="#hasil-s3">Lihat cooling gap
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="btn btn-secondary" href="#pendahuluan">Mulai dari awal</a>
+    </div>
+  </div>
+  <figure class="hero-map">
+    <img src="assets/img/hero-lst.webp" width="1100" height="1011" alt="Peta suhu permukaan Surabaya bagian utara: pesisir barat laut dan timur berwarna biru dingin, pusat dan timur kota merah panas" fetchpriority="high">
+    <figcaption class="scale">
+      <span class="scale-bar" aria-hidden="true"></span>
+      <span class="scale-labels"><span>Dingin</span><span>Panas</span></span>
+      <span class="scale-src">Suhu permukaan, Landsat 8/9</span>
+    </figcaption>
+  </figure>
+</section>
+
+<section class="kpis" aria-label="Angka kunci">
+  <div class="kpi">
+    <p class="kpi-label">Warga di zona pendinginan RTH publik</p>
+    <p class="kpi-value">33,9%</p>
+    <p class="kpi-note">1,02 dari 3,00 juta jiwa</p>
+  </div>
+  <div class="kpi">
+    <p class="kpi-label">Koefisien Gini manfaat pendinginan</p>
+    <p class="kpi-value">0,39</p>
+    <p class="kpi-note">berbobot penduduk</p>
+  </div>
+  <div class="kpi">
+    <p class="kpi-label">Kelurahan cooling gap</p>
+    <p class="kpi-value kpi-heat">40</p>
+    <p class="kpi-note">953.239 jiwa, 31,7% warga</p>
+  </div>
+  <div class="kpi">
+    <p class="kpi-label">Kenaikan suhu permukaan terendah</p>
+    <p class="kpi-value">+6,8 °C</p>
+    <p class="kpi-note">21,2 → 28,0 °C, 2015 vs 2025</p>
+  </div>
+</section>
+
+<div class="body">
+  <nav class="toc" id="toc" aria-label="Daftar isi">
+    <p class="toc-title">Daftar isi</p>
+    <ol>
+      <li><a href="#pendahuluan" data-t="0"><span class="toc-n">1</span>Pendahuluan</a></li>
+      <li><a href="#kerangka" data-t="1"><span class="toc-n">2</span>Kerangka dan wilayah</a></li>
+      <li><a href="#metode" data-t="2"><span class="toc-n">3</span>Data dan metode</a></li>
+      <li><a href="#hasil-s1" data-t="3"><span class="toc-n">4.1</span>Hotspot dan vegetasi</a></li>
+      <li><a href="#hasil-s2" data-t="4"><span class="toc-n">4.2</span>Efek pendinginan</a></li>
+      <li><a href="#hasil-s3" data-t="5"><span class="toc-n">4.3</span>Cooling gap</a></li>
+      <li><a href="#validasi" data-t="6"><span class="toc-n">5</span>Validasi dan batas</a></li>
+      <li><a href="#skenario" data-t="7"><span class="toc-n">6</span>Skenario RTH</a></li>
+      <li><a href="#rekomendasi" data-t="8"><span class="toc-n">7</span>Rekomendasi</a></li>
+      <li><a href="#pustaka" data-t="9"><span class="toc-n">8</span>Daftar pustaka</a></li>
+    </ol>
+    <p class="toc-hint"><kbd>←</kbd><kbd>→</kbd> pindah bab saat presentasi</p>
+  </nav>
+
+  <main class="content">
+
+  <!-- 1 PENDAHULUAN -->
+  <section class="chapter" id="pendahuluan">
+    <header class="ch-head">
+      <p class="ch-num">Bab 1</p>
+      <h2>Pendahuluan</h2>
+      <p class="ch-sum">RTH Surabaya terus bertambah, tetapi luas yang bertambah belum tentu berarti sejuknya sampai ke warga yang paling membutuhkan</p>
+    </header>
+
+    <div class="prose">
+      <h3>Latar belakang</h3>
+      <p>Perkembangan kawasan perkotaan dan meningkatnya kawasan terbangun dapat memicu fenomena Urban Heat Island (UHI). Kota Surabaya telah mengembangkan Ruang Terbuka Hijau (RTH), seperti taman kota, hutan kota, dan jalur hijau, untuk meningkatkan kualitas lingkungan. Namun, peningkatan luasan RTH belum tentu menjamin pemerataan manfaat pendinginan.</p>
+      <p>Perbedaan persebaran dan karakteristik RTH berpotensi menyebabkan wilayah dengan paparan panas tinggi tidak memperoleh manfaat yang memadai. Karena itu, distribusi manfaat pendinginan RTH di Kota Surabaya perlu dievaluasi.</p>
+    </div>
+
+    <blockquote class="pull">
+      <p class="pull-label">Kontribusi utama</p>
+      <p>Mengidentifikasi kesenjangan pendinginan (cooling gap), yaitu wilayah dengan paparan dan kerentanan panas tinggi tetapi keterjangkauan manfaat pendinginan RTH-nya rendah, sebagai dasar prioritas pengembangan RTH dan infrastruktur peneduh</p>
+    </blockquote>
+
+    <h3 class="sub">Penelitian terdahulu</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Peneliti</th><th>Fokus kajian</th></tr></thead>
+        <tbody>
+          <tr><td class="nowrap">Wulandari &amp; Nurtyawan (2023)</td><td>Identifikasi UHI di Surabaya menggunakan suhu permukaan, indeks vegetasi, dan indeks kawasan terbangun</td></tr>
+          <tr><td class="nowrap">Prayuda &amp; Kusuma (2024)</td><td>Perubahan tutupan lahan dan peningkatan suhu permukaan Surabaya periode 1991–2020</td></tr>
+          <tr><td class="nowrap">Mawardi &amp; Hidayati (2025)</td><td>Hubungan kerapatan vegetasi dengan fenomena UHI di Kota Surabaya</td></tr>
+          <tr><td class="nowrap">Wiwoho et al. (2026)</td><td>Kemampuan taman kota memberikan efek pendinginan sebagai infrastruktur berbasis alam di kota tropis</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="pair">
+      <div class="pair-col">
+        <h4>Kesenjangan penelitian</h4>
+        <dl class="defs">
+          <dt>Integrasi spasial</dt><dd>Keterkaitan kawasan panas dengan persebaran RTH</dd>
+          <dt>Jangkauan pendinginan</dt><dd>Intensitas dan jarak efek pendinginan RTH</dd>
+          <dt>Pemerataan manfaat</dt><dd>Kesesuaian manfaat RTH dengan paparan panas dan kerentanan penduduk</dd>
+          <dt>Penentuan prioritas</dt><dd>Identifikasi wilayah dengan kesenjangan pendinginan</dd>
+        </dl>
+      </div>
+      <div class="pair-col">
+        <h4>Kebaruan penelitian</h4>
+        <dl class="defs">
+          <dt>Paparan panas</dt><dd>Pemetaan persebaran dan persistensi kawasan panas</dd>
+          <dt>Manfaat pendinginan</dt><dd>Pengukuran intensitas dan jangkauan pendinginan RTH</dd>
+          <dt>Pemerataan manfaat</dt><dd>Evaluasi distribusi pendinginan berdasarkan paparan panas dan kerentanan penduduk</dd>
+        </dl>
+      </div>
+    </div>
+
+    <h3 class="sub">Rumusan masalah</h3>
+    <div class="prose">
+      <p>Pengembangan RTH di Kota Surabaya belum tentu memberikan manfaat pendinginan secara merata. Perbedaan tingkat paparan panas, karakteristik RTH, dan kerentanan penduduk menimbulkan potensi kesenjangan antara wilayah yang membutuhkan pendinginan dan wilayah yang memperoleh manfaat RTH.</p>
+    </div>
+    <p class="question">Apakah pengembangan RTH di Kota Surabaya telah memberikan manfaat pendinginan yang menjangkau wilayah dengan paparan dan kerentanan panas tertinggi?</p>
+
+    <div class="qh">
+      <div class="qh-row qh-head"><span></span><span>Pertanyaan penelitian</span><span>Hipotesis</span></div>
+      <div class="qh-row">
+        <span class="tag">P1 · H3</span>
+        <p><b>Persebaran kawasan panas.</b> Bagaimana persebaran dan persistensi kawasan panas serta perubahan tutupan vegetasi di Kota Surabaya periode 2015–2025?</p>
+        <p><b>Perubahan vegetasi.</b> Pertumbuhan RTH publik berpotensi belum mengimbangi kehilangan tutupan vegetasi secara keseluruhan</p>
+      </div>
+      <div class="qh-row">
+        <span class="tag">P2 · H2</span>
+        <p><b>Efektivitas pendinginan RTH.</b> Bagaimana intensitas dan jangkauan pendinginan RTH berdasarkan luas dan karakteristiknya?</p>
+        <p><b>Luas RTH.</b> RTH dengan luasan lebih besar cenderung memiliki jangkauan pendinginan lebih luas</p>
+      </div>
+      <div class="qh-row">
+        <span class="tag">P3 · H1</span>
+        <p><b>Pemerataan manfaat.</b> Sejauh mana manfaat pendinginan RTH menjangkau wilayah dengan paparan panas dan kerentanan penduduk yang tinggi?</p>
+        <p><b>Lokasi.</b> Pengembangan RTH belum sepenuhnya menjangkau wilayah dengan paparan panas tinggi</p>
+      </div>
+    </div>
+
+    <h3 class="sub">Tujuan dan sasaran</h3>
+    <div class="prose">
+      <p>Mengevaluasi ketimpangan distribusi manfaat pendinginan RTH terhadap wilayah dengan tingkat paparan dan kerentanan panas yang tinggi di Kota Surabaya, sebagai dasar penentuan prioritas pengembangan RTH dan infrastruktur peneduh.</p>
+    </div>
+    <ol class="steps">
+      <li><span class="tag">S1</span><div><p>Mengidentifikasi kawasan panas dan perubahan tutupan vegetasi periode 2015–2025</p><p class="out">Peta persistensi kawasan panas dan perubahan tutupan vegetasi</p></div></li>
+      <li><span class="tag">S2</span><div><p>Mengukur manfaat pendinginan RTH berdasarkan intensitas dan jangkauannya</p><p class="out">Nilai intensitas pendinginan dan jarak jangkauan pengaruh RTH</p></div></li>
+      <li><span class="tag">S3</span><div><p>Mengevaluasi pemerataan manfaat pendinginan berdasarkan paparan panas dan kerentanan penduduk</p><p class="out">Peta kesenjangan pendinginan dan matriks prioritas wilayah</p></div></li>
+    </ol>
+
+    <h4 class="sub-sm">Pengguna hasil penelitian</h4>
+    <ul class="users">
+      <li><b>Bappedalitbang Kota Surabaya</b><span>Dasar penentuan prioritas adaptasi panas perkotaan</span></li>
+      <li><b>Dinas Lingkungan Hidup</b><span>Arahan pengembangan dan pemerataan RTH</span></li>
+      <li><b>Perangkat daerah bidang tata ruang</b><span>Integrasi kebutuhan RTH dan infrastruktur peneduh dalam perencanaan tata ruang</span></li>
+    </ul>
+  </section>
+
+  <!-- 2 KERANGKA -->
+  <section class="chapter" id="kerangka">
+    <header class="ch-head">
+      <p class="ch-num">Bab 2</p>
+      <h2>Kerangka konseptual dan wilayah studi</h2>
+      <p class="ch-sum">Paparan dan persistensi panas, sensitivitas penduduk, dan kapasitas pendingin RTH bertemu di cooling gap</p>
+    </header>
+
+    <div class="frame" role="img" aria-label="Diagram: paparan, sensitivitas, dan kapasitas adaptif membentuk kerentanan panas, yang mengarah ke prioritas intervensi">
+      <div class="frame-inputs">
+        <div class="node"><p class="node-t">Paparan</p><p>LST rata-rata kelurahan</p><p>Persistensi hotspot (0–3 tahun)</p><p class="node-s">Landsat 8/9, hasil S1</p></div>
+        <div class="node"><p class="node-t">Sensitivitas</p><p>Kepadatan penduduk (jiwa/ha)</p><p class="node-s">WorldPop, BPS</p></div>
+        <div class="node node-green"><p class="node-t">Kapasitas adaptif</p><p>Cakupan pendinginan RTH (% penduduk)</p><p>RTH per kapita (m²)</p><p>NDVI rata-rata kelurahan</p><p class="node-s">Cakupan dari S2, RTH dari inventaris, NDVI dari Landsat</p></div>
+      </div>
+      <div class="frame-arrow" aria-hidden="true"></div>
+      <div class="node node-mid"><p class="node-t">Kerentanan panas</p><p>Per kelurahan, dibaca dari ketiga komponen (kerangka IPCC)</p></div>
+      <div class="frame-arrow" aria-hidden="true"></div>
+      <div class="node node-out"><p class="node-t">Prioritas intervensi</p><p>Kelurahan cooling gap: paparan dan sensitivitas tinggi, cakupan pendinginan rendah</p><p>Lalu lokasi tambahan RTH dan peneduh</p></div>
+    </div>
+    <div class="hyp">
+      <p class="hyp-label">Tiga hipotesis tentang RTH, menguji komponen kapasitas adaptif</p>
+      <div class="hyp-row">
+        <div><span class="tag">H1 · Lokasi · S3</span><p>RTH baru tumbuh di luar kelurahan hotspot</p></div>
+        <div><span class="tag">H2 · Ukuran · S2</span><p>RTH kecil atau linear, jarak pendinginannya pendek</p></div>
+        <div><span class="tag">H3 · Kalah cepat · S1</span><p>RTH publik bertambah, vegetasi total kota tetap turun</p></div>
+      </div>
+    </div>
+
+    <h3 class="sub">Indikator per kelurahan</h3>
+    <p class="note">Arah menunjukkan pengaruh indikator terhadap kerentanan panas</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Komponen</th><th>Indikator</th><th>Ukuran</th><th class="c">Arah</th><th>Sumber</th></tr></thead>
+        <tbody>
+          <tr><td rowspan="2">Paparan</td><td>Suhu permukaan</td><td>LST rata-rata kelurahan (°C)</td><td class="c mono">+</td><td>Landsat 8/9</td></tr>
+          <tr><td>Persistensi panas</td><td>Jumlah tahun hotspot (2015, 2020, 2025)</td><td class="c mono">+</td><td>Landsat 8/9</td></tr>
+          <tr><td>Sensitivitas</td><td>Kepadatan penduduk</td><td>Jiwa/ha</td><td class="c mono">+</td><td>WorldPop, BPS</td></tr>
+          <tr><td rowspan="3">Kapasitas adaptif</td><td>Cakupan pendinginan RTH</td><td>% penduduk dalam zona pendinginan</td><td class="c mono">−</td><td>Analisis S2</td></tr>
+          <tr><td>Ketersediaan RTH</td><td>m² RTH per kapita</td><td class="c mono">−</td><td>Inventaris RTH</td></tr>
+          <tr><td>Vegetasi total</td><td>NDVI rata-rata kelurahan</td><td class="c mono">−</td><td>Landsat 8/9</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 class="sub">Wilayah studi dan unit analisis</h3>
+    <div class="split">
+      <figure class="fig zoomable">
+        <img src="assets/img/wilayah.jpg" width="1024" height="1024" loading="lazy" alt="Peta batas 31 kecamatan dan 154 kelurahan Kota Surabaya">
+        <figcaption>Batas administrasi Kota Surabaya. Sumber: OpenStreetMap</figcaption>
+      </figure>
+      <dl class="facts">
+        <dt>Wilayah studi</dt><dd>Seluruh Kota Surabaya: 31 kecamatan dan 154 kelurahan</dd>
+        <dt>Unit analisis berjenjang</dt><dd>Piksel 30 m untuk LST dan efek pendinginan RTH. Kelurahan untuk keadilan dan prioritas</dd>
+        <dt>Empat kecamatan pusat dari UTS</dt><dd>Genteng, Tegalsari, Simokerto, dan Bubutan tidak dipilih sejak awal agar analisis tidak melingkar. Keempatnya menjadi zoom-in hanya jika hasil menunjukkan prioritas</dd>
+        <dt>Mengapa se-kota</dt><dd>Paradoks RTH adalah soal sebaran RTH se-kota, jadi seluruh kota dianalisis per kelurahan</dd>
+      </dl>
+    </div>
+
+    <h3 class="sub">Suhu permukaan 2015–2025</h3>
+    <p class="note">Suhu terendah naik sekitar 6,8 °C dalam satu dekade, tanda kemampuan pendinginan ruang hijau dan badan air melemah</p>
+    <div class="switcher" data-switch="lst">
+      <div class="seg" role="tablist" aria-label="Tahun peta LST">
+        <button role="tab" aria-selected="false" data-k="2015">2015</button>
+        <button role="tab" aria-selected="false" data-k="2020">2020</button>
+        <button role="tab" aria-selected="true" data-k="2025">2025</button>
+      </div>
+      <figure class="fig fig-wide zoomable">
+        <img data-src-2015="assets/img/lst2015.jpg" data-src-2020="assets/img/lst2020.jpg" data-src-2025="assets/img/lst2025.jpg" src="assets/img/lst2025.jpg" width="1024" height="722" loading="lazy" alt="Peta suhu permukaan Kota Surabaya">
+        <figcaption>
+          <span data-cap="2015"><b class="mono">21,2–47,2 °C.</b> Suhu tinggi terkumpul di pusat kota dan selatan–tenggara. Pesisir timur (Pamurbaya) dan barat laut masih dingin dengan kontras yang jelas</span>
+          <span data-cap="2020"><b class="mono">25,9–50,1 °C.</b> Suhu tertinggi mencapai puncaknya. Titik panas bergeser ke utara–barat laut (kawasan pelabuhan dan industri), dan suhu di pusat kota menjadi lebih merata</span>
+          <span data-cap="2025"><b class="mono">28,0–49,2 °C.</b> Titik panas di utara–barat laut makin padat. Suhu terendah terus naik, sehingga beda suhu antara zona dingin dan zona panas makin kecil</span>
+        </figcaption>
+      </figure>
+    </div>
+    <div class="range" aria-label="Rentang suhu permukaan per tahun">
+      <div class="range-axis mono"><span>20 °C</span><span>35 °C</span><span>50 °C</span></div>
+      <div class="range-row"><span class="mono">2015</span><div class="range-track"><span class="range-bar" style="--a:21.2;--b:47.2"></span></div><span class="mono range-v">26,0</span></div>
+      <div class="range-row"><span class="mono">2020</span><div class="range-track"><span class="range-bar" style="--a:25.9;--b:50.1"></span></div><span class="mono range-v">24,2</span></div>
+      <div class="range-row"><span class="mono">2025</span><div class="range-track"><span class="range-bar" style="--a:28.0;--b:49.2"></span></div><span class="mono range-v">21,2</span></div>
+      <p class="range-cap">Rentang suhu terendah–tertinggi tiap tahun. Angka di kanan adalah selisihnya (°C), makin sempit dari tahun ke tahun</p>
+    </div>
+    <div class="findings">
+      <div><h4>Suhu terendah naik paling cepat</h4><p>Dari 2015 ke 2025 suhu terendah naik sekitar 6,8 °C (21,2 → 28,0 °C), sedangkan suhu tertinggi hanya naik sekitar 2 °C (47,2 → 49,2 °C). Kawasan yang dulu paling dingin ikut memanas</p></div>
+      <div><h4>Selisih suhu makin sempit</h4><p>Selisih turun dari sekitar 26 °C (2015) ke 24,2 °C (2020), lalu 21,2 °C (2025). Ruang hijau dan badan air masih lebih dingin, tetapi kemampuan pendinginannya relatif melemah</p></div>
+      <div><h4>Titik panas berpindah</h4><p>Pada 2015 titik panas terkuat ada di pusat dan selatan. Pada 2020–2025 bergeser ke utara–barat laut: pelabuhan, pergudangan, dan industri. Titik merah pekat yang sama di barat laut muncul di ketiga tahun</p></div>
+      <div><h4>Zona dingin ada, tetapi di pinggiran</h4><p>Mangrove Pamurbaya, tambak di barat laut, dan beberapa waduk atau taman tetap dingin di ketiga tahun. Pusat kota yang padat hanya punya sedikit kantong dingin</p></div>
+    </div>
+
+    <h3 class="sub">Kepadatan penduduk per kelurahan</h3>
+    <div class="switcher" data-switch="pop">
+      <div class="seg" role="tablist" aria-label="Tahun peta kepadatan">
+        <button role="tab" aria-selected="false" data-k="2015">2015</button>
+        <button role="tab" aria-selected="false" data-k="2020">2020</button>
+        <button role="tab" aria-selected="true" data-k="2025">2025</button>
+      </div>
+      <div class="split split-wide">
+        <figure class="fig zoomable">
+          <img data-src-2015="assets/img/pop2015.jpg" data-src-2020="assets/img/pop2020.jpg" data-src-2025="assets/img/pop2025.jpg" src="assets/img/pop2025.jpg" width="1024" height="724" loading="lazy" alt="Peta kepadatan penduduk per kelurahan Kota Surabaya">
+          <figcaption>Sumber: OpenStreetMap, data penduduk</figcaption>
+        </figure>
+        <div class="pop-stats">
+          <div data-cap="2015">
+            <p class="big mono">8.730 <small>jiwa/km²</small></p><p class="muted">Rata-rata kota</p>
+            <ol class="rank"><li><span>Simolawang</span><span class="mono">61.444</span></li><li><span>Wonokusumo</span><span class="mono">50.762</span></li><li><span>Kapasmadya Baru</span><span class="mono">50.679</span></li></ol>
+            <p>91 dari 154 kelurahan di bawah 13.500 jiwa/km², 21 kelurahan di atas 31.000 jiwa/km². Terendah: Romokalisari (308) dan Tambak Oso Wilangun (333)</p>
+          </div>
+          <div data-cap="2020">
+            <p class="big mono">8.823 <small>jiwa/km²</small></p><p class="muted">Rata-rata kota, +1,1% vs 2015</p>
+            <ol class="rank"><li><span>Simolawang</span><span class="mono">58.108</span></li><li><span>Kapasmadya Baru</span><span class="mono">51.041</span></li><li><span>Wonokusumo</span><span class="mono">48.894</span></li></ol>
+            <p>93 kelurahan di bawah 13.500 jiwa/km², 21 kelurahan di atas 31.000 jiwa/km². Terendah: Romokalisari (357) dan Tambak Oso Wilangun (386)</p>
+          </div>
+          <div data-cap="2025">
+            <p class="big mono">8.928 <small>jiwa/km²</small></p><p class="muted">Rata-rata kota, +1,2% vs 2020</p>
+            <ol class="rank"><li><span>Simolawang</span><span class="mono">56.975</span></li><li><span>Kapasmadya Baru</span><span class="mono">50.559</span></li><li><span>Wonokusumo</span><span class="mono">48.504</span></li></ol>
+            <p>92 kelurahan di bawah 13.500 jiwa/km², 20 kelurahan di atas 31.000 jiwa/km². Terendah: Tambak Oso Wilangun (393) dan Romokalisari (400). Pola sebaran relatif tidak berubah dan masih belum merata</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 METODE -->
+  <section class="chapter" id="metode">
+    <header class="ch-head">
+      <p class="ch-num">Bab 3</p>
+      <h2>Data dan metode</h2>
+      <p class="ch-sum">Tiga sasaran dijawab berurutan: di mana panas bertahan, seberapa jauh RTH mendinginkan, lalu siapa yang tertinggal</p>
+    </header>
+
+    <h3 class="sub">Data masukan</h3>
+    <div class="inputs">
+      <div><p class="inputs-t">Landsat 8/9 C2L2 (USGS)</p><p>Band ST_B10, merah, NIR. Tahun 2015, 2020, 2025</p></div>
+      <div><p class="inputs-t">Inventaris RTH semua tipe</p><p>Satu Data Surabaya, OSM, digitasi. Perlindungan setempat, rimba kota, taman kota, taman kecamatan, kelurahan, RW, RT, dan pemakaman</p></div>
+      <div><p class="inputs-t">Penduduk dan batas</p><p>WorldPop usia dan jenis kelamin, BPS sebagai validasi, batas kelurahan</p></div>
+    </div>
+
+    <h3 class="sub">Alur analisis per sasaran</h3>
+    <div class="flow">
+      <div class="flow-head"><span></span><span>Proses</span><span>Output</span><span>Metode kunci</span></div>
+      <div class="flow-row">
+        <p class="flow-s"><span class="tag">S1</span>Hotspot dan vegetasi</p>
+        <p>LST, NDVI, intensitas SUHI. Getis-Ord Gi* per tahun di QGIS</p>
+        <p>Persistensi hotspot (0–3), vegetasi vs luas RTH per tahun</p>
+        <p>Landsat Juli–Oktober, awan &lt; 10%. SUHI = LST piksel − rerata LST kota. Hotspot: LST ≥ persentil 90, persistensi = jumlah tahun (0–3). Uji H3: luas vegetasi total vs luas RTH per tahun</p>
+      </div>
+      <div class="flow-row">
+        <p class="flow-s"><span class="tag">S2</span>Efek pendinginan RTH</p>
+        <p>Buffer 30–500 m dari tepi RTH, PCI dan cooling distance, uji hubungan dengan luas, bentuk, tipe</p>
+        <p>PCI dan jarak per tipe, zona cakupan pendinginan</p>
+        <p>Multi-ring buffer dan zonal statistics LST. PCI = LST luar − LST dalam RTH. Cooling distance = jarak saat kurva mendatar. Zona cakupan = RTH + cooling distance</p>
+      </div>
+      <div class="flow-row">
+        <p class="flow-s"><span class="tag">S3</span>Keadilan dan prioritas</p>
+        <p>Cakupan pendinginan terhadap penduduk: kurva Lorenz dan Gini. LISA bivariat: paparan-rentan tinggi × cakupan rendah</p>
+        <p>Matriks prioritas kelurahan cooling gap</p>
+        <p>Skor paparan-rentan per kelurahan. Peta bivariat tercile. Sensitivitas penduduk dari kepadatan, % lansia, % balita. Ambang diuji median vs tercile</p>
+      </div>
+      <p class="flow-end">Luaran: lokasi prioritas penambahan RTH dan peneduh bagi pengambil keputusan</p>
+    </div>
+  </section>
+
+  <!-- 4.1 HASIL S1 -->
+  <section class="chapter" id="hasil-s1">
+    <header class="ch-head">
+      <p class="ch-num">Bab 4.1 · Hasil</p>
+      <h2>Hotspot dan perubahan vegetasi</h2>
+      <p class="ch-sum">Panas yang bertahan tiga tahun hanya 2,6% luas kota, tetapi terkumpul di kelurahan tertentu. Vegetasi kota justru naik</p>
+    </header>
+
+    <h3 class="sub">Persistensi hotspot suhu permukaan</h3>
+    <div class="split split-wide">
+      <figure class="fig zoomable">
+        <img src="assets/img/persistensi.jpg" width="1481" height="1041" loading="lazy" alt="Peta persistensi hotspot suhu permukaan Surabaya 2015, 2020, 2025: hotspot 3 tahun berwarna merah tua di barat laut dan selatan">
+        <figcaption>Sumber: Landsat 8/9 Collection 2 Level-2 (USGS), 2015, 2020, 2025; analisis Kelompok 4</figcaption>
+      </figure>
+      <div>
+        <p class="muted small">Luas per kelas persistensi, % luas kota</p>
+        <div class="bars">
+          <div class="bar-row"><span>1 tahun hotspot</span><div class="bar-track"><span class="bar" style="--v:9.26;--max:10;background:var(--p1)"></span></div><span class="mono">3.138 ha · 9,26%</span></div>
+          <div class="bar-row"><span>2 tahun</span><div class="bar-track"><span class="bar" style="--v:6.49;--max:10;background:var(--p2)"></span></div><span class="mono">2.199 ha · 6,49%</span></div>
+          <div class="bar-row"><span>3 tahun, persisten</span><div class="bar-track"><span class="bar" style="--v:2.62;--max:10;background:var(--p3)"></span></div><span class="mono">887 ha · 2,62%</span></div>
+        </div>
+        <p class="total">Total hotspot (≥ 1 tahun) <b class="mono">18,36% luas kota</b></p>
+        <p class="muted small">Kelurahan dengan porsi hotspot 3 tahun terbesar</p>
+        <ol class="rank rank-plain"><li>Kupang Krajan</li><li>Banyu Urip</li><li>Putat Jaya</li><li>Simomulyo Baru</li></ol>
+        <p class="def"><b>Hotspot</b> adalah piksel 30 m dengan LST di atas persentil ke-90 kota pada tahun yang sama. Persistensi adalah jumlah tahun (0–3) sebagai hotspot</p>
+      </div>
+    </div>
+
+    <h3 class="sub">Perubahan tutupan vegetasi (NDVI)</h3>
+    <figure class="fig fig-wide zoomable">
+      <img src="assets/img/ndvi.jpg" width="1630" height="814" loading="lazy" alt="Tiga peta NDVI Kota Surabaya tahun 2015, 2020, dan 2025">
+      <figcaption>Komposit median Juli–Oktober, awan &lt; 30%. Sumber: Landsat 8/9 (USGS); analisis Kelompok 4</figcaption>
+    </figure>
+    <div class="trio">
+      <div><p class="muted small">Vegetasi kota (NDVI &gt; 0,3), 2015</p><p class="trio-v mono">36,90%</p></div>
+      <div><p class="muted small">2020</p><p class="trio-v mono">41,44%</p><p class="small muted">+4,5 poin</p></div>
+      <div><p class="muted small">2025</p><p class="trio-v mono green">41,74%</p><p class="small muted">+0,3 poin</p></div>
+    </div>
+    <dl class="facts facts-row">
+      <dt>Luas vegetasi</dt><dd class="mono">12.503 → 14.037 → 14.145 ha</dd>
+      <dt>NDVI rata-rata kota</dt><dd class="mono">0,268 → 0,291 → 0,297</dd>
+      <dt>Filter awan &lt; 10%, pembanding</dt><dd class="mono">35,5 → 40,2 → 42,6%</dd>
+    </dl>
+    <p class="finding">Tutupan vegetasi kota naik dari 36,9% (2015) menjadi 41,7% (2025). Filter awan yang lebih ketat memberi arah yang sama (35,5% → 42,6%), jadi kenaikan ini bukan akibat satu kondisi citra</p>
+
+    <h3 class="sub">Uji H3: vegetasi kota vs RTH publik</h3>
+    <div class="split split-chart">
+      <figure class="chart">
+        <svg id="h3chart" viewBox="0 0 480 300" role="img" aria-label="Grafik batang: persentase piksel bervegetasi dalam RTH, seluruh kota, dan luar RTH pada 2015, 2020, 2025"></svg>
+        <figcaption class="legend">
+          <span><i style="background:var(--n3)"></i>Dalam RTH 2025</span>
+          <span><i style="background:var(--green)"></i>Seluruh kota</span>
+          <span><i style="background:var(--n2)"></i>Luar RTH 2025</span>
+        </figcaption>
+      </figure>
+      <div>
+        <p class="verdict"><span class="tag tag-heat">H3 tidak didukung</span></p>
+        <p>H3 menduga RTH publik bertambah sementara vegetasi total kota tetap turun. Data NDVI menunjukkan sebaliknya: vegetasi kota naik 4,8 poin</p>
+        <p class="muted">Dalam RTH sekitar 92% piksel bervegetasi, luar RTH sekitar 40% (2025), dan selisihnya hampir sama di tiga tahun. Dari 2020 ke 2025 vegetasi hampir datar, jadi kenaikan terutama terjadi pada 2015–2020</p>
+      </div>
+    </div>
+    <p class="finding">Klaim "kalah cepat" belum terbukti. Footprint RTH hanya tersedia untuk 2025, sehingga penambahan RTH tidak dapat diuji langsung</p>
+  </section>
+
+  <!-- 4.2 HASIL S2 -->
+  <section class="chapter" id="hasil-s2">
+    <header class="ch-head">
+      <p class="ch-num">Bab 4.2 · Hasil</p>
+      <h2>Efek pendinginan RTH</h2>
+      <p class="ch-sum">Makin luas RTH, makin kuat sejuknya, tetapi jangkauannya tetap sekitar 200–300 m dari tepi</p>
+    </header>
+
+    <div class="split split-chart">
+      <figure class="chart">
+        <svg id="pcichart" viewBox="0 0 480 250" role="img" aria-label="Grafik batang PCI per kelas luas RTH: kurang dari 1 ha 0,59 °C, 1 sampai 5 ha 1,68 °C, lebih dari 5 ha 2,51 °C"></svg>
+        <figcaption class="muted small">Park Cooling Intensity (PCI) per kelas luas, °C</figcaption>
+      </figure>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Kelas luas</th><th class="r">Jumlah RTH</th><th class="r">Cooling distance</th><th class="r">PCI</th></tr></thead>
+          <tbody class="mono">
+            <tr><td>&lt; 1 ha</td><td class="r">545</td><td class="r">247 m</td><td class="r">0,59 °C</td></tr>
+            <tr><td>1–5 ha</td><td class="r">176</td><td class="r">290 m</td><td class="r">1,68 °C</td></tr>
+            <tr><td>&gt; 5 ha</td><td class="r">129</td><td class="r">219 m</td><td class="r"><b>2,51 °C</b></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <h3 class="sub">Kurva LST terhadap jarak dari tepi RTH</h3>
+    <figure class="fig fig-wide fig-narrow zoomable">
+      <img src="assets/img/kurva-jarak.jpg" width="1440" height="880" loading="lazy" alt="Kurva suhu permukaan terhadap jarak dari tepi RTH untuk tiga kelas luas">
+      <figcaption>Sumber: analisis Kelompok 4; RTH OpenStreetMap 2025; penduduk Disdukcapil 2025</figcaption>
+    </figure>
+    <div class="prose">
+      <p>LST cenderung meningkat seiring bertambahnya jarak dari RTH, terutama di sekitar RTH berukuran kecil hingga sedang. Artinya RTH punya potensi mendinginkan area sekitarnya. Nilai PCI yang lebih tinggi pada RTH besar menunjukkan efek yang lebih kuat. Namun kenaikan LST yang kemudian mendatar menunjukkan pengaruh pendinginan punya jangkauan tertentu dan melemah seiring jarak.</p>
+    </div>
+    <p class="finding">RTH berukuran &gt; 5 ha memiliki efek pendinginan tertinggi dengan PCI 2,51 °C, dibandingkan RTH 1–5 ha (1,68 °C) dan &lt; 1 ha (0,59 °C)</p>
+  </section>
+
+  <!-- 4.3 HASIL S3 -->
+  <section class="chapter" id="hasil-s3">
+    <header class="ch-head">
+      <p class="ch-num">Bab 4.3 · Hasil</p>
+      <h2>Cooling gap</h2>
+      <p class="ch-sum">Hanya 1 dari 3 warga Surabaya tinggal di zona pendinginan RTH publik, dan manfaatnya terkumpul di kelurahan tertentu</p>
+    </header>
+
+    <div class="coverage">
+      <div class="coverage-head">
+        <p class="coverage-v mono">33,9%</p>
+        <p>penduduk tinggal di zona pendinginan RTH publik<br><span class="muted mono">1.017.803 dari 3.004.391 jiwa</span></p>
+      </div>
+      <div class="cover-bar" role="img" aria-label="33,9 persen penduduk tercakup, 66,1 persen tidak">
+        <span class="cover-in" style="width:33.9%"></span>
+      </div>
+      <div class="cover-labels small"><span>Tercakup</span><span>Belum tercakup, sekitar dua pertiga warga</span></div>
+    </div>
+
+    <div class="split split-wide">
+      <div class="prose">
+        <p>Setiap RTH publik diberi zona pendinginan sejauh jarak efektif hasil S2: 247 m (RTH &lt; 1 ha), 290 m (1–5 ha), dan 219 m (&gt; 5 ha). Dari 570 RTH publik, zona ini mencakup 9.733 ha atau 28,1% luas kota, tetapi hanya 1,02 juta dari 3,00 juta jiwa tinggal di dalamnya.</p>
+        <p class="muted small">Penduduk tercakup dihitung dengan areal weighting: penduduk dianggap tersebar merata di dalam kelurahan.</p>
+        <dl class="facts">
+          <dt>Koefisien Gini</dt><dd class="mono">0,39, berbobot penduduk</dd>
+          <dt>20% terbawah vs 20% teratas</dt><dd><span class="mono">3,3% vs 41,9%</span> manfaat pendinginan</dd>
+          <dt>Tidak tercakup sama sekali</dt><dd><span class="mono">7</span> kelurahan, <span class="mono">85.380</span> jiwa</dd>
+        </dl>
+      </div>
+      <figure class="fig fig-white zoomable">
+        <img src="assets/img/lorenz.jpg" width="1200" height="1200" loading="lazy" alt="Kurva Lorenz manfaat pendinginan RTH publik, Gini 0,39: kurva Surabaya melengkung jauh di bawah garis pemerataan sempurna">
+        <figcaption>Kurva Lorenz manfaat pendinginan. Kelurahan diurutkan dari cakupan terendah</figcaption>
+      </figure>
+    </div>
+    <p class="finding">Manfaat pendinginan RTH publik hanya menjangkau 33,9% penduduk dan tersebar timpang (Gini 0,39). Seperlima warga dengan cakupan terendah hanya menerima 3,3% manfaat, jadi pemerataan perlu menjadi dasar penambahan RTH</p>
+
+    <h3 class="sub">Peta cooling gap dan kelurahan prioritas</h3>
+    <p class="note">40 kelurahan panas-rentan masih jauh dari RTH publik; 5 kelurahan menjadi prioritas penanganan</p>
+    <div class="split split-wide">
+      <figure class="fig zoomable">
+        <img src="assets/img/cooling-gap.jpg" width="1024" height="738" loading="lazy" alt="Peta prioritas cooling gap Surabaya: lima kelurahan prioritas 1 berwarna merah tua di utara dan barat, kelurahan cooling gap lain berwarna oranye muda">
+        <figcaption>Sumber: analisis Kelompok 4; Landsat 8/9 (2015–2025); RTH OpenStreetMap 2025; penduduk Disdukcapil 2025</figcaption>
+      </figure>
+      <div>
+        <p>Cooling gap adalah kelurahan dengan skor panas-rentan di atas median (gabungan LST 2025, persistensi hotspot 2015–2025, dan kepadatan penduduk) tetapi cakupan pendinginannya di bawah median.</p>
+        <div class="compare">
+          <div><p class="mono compare-v heat">16,3%</p><p class="small muted">warga tercakup di 40 kelurahan cooling gap</p></div>
+          <div><p class="mono compare-v">42,1%</p><p class="small muted">warga tercakup di kelurahan lain</p></div>
+        </div>
+        <p class="muted small">19 di antaranya praktis tidak memiliki RTH publik</p>
+      </div>
+    </div>
+
+    <h4 class="sub-sm">Prioritas 1: cooling gap dan kluster LISA tinggi–rendah</h4>
+    <ol class="prio">
+      <li><span class="prio-n mono">1</span><span class="prio-name">Simolawang <small>Kec. Simokerto</small></span><span class="mono">skor 0,70</span><span class="mono heat">cakupan 0,0%</span></li>
+      <li><span class="prio-n mono">2</span><span class="prio-name">Sidodadi <small>Kec. Simokerto</small></span><span class="mono">skor 0,70</span><span class="mono heat">cakupan 0,0%</span></li>
+      <li><span class="prio-n mono">3</span><span class="prio-name">Simokerto <small>Kec. Simokerto</small></span><span class="mono">skor 0,46</span><span class="mono">cakupan 15,3%</span></li>
+      <li><span class="prio-n mono">4</span><span class="prio-name">Nyamplungan <small>Kec. Pabean Cantian</small></span><span class="mono">skor 0,43</span><span class="mono">cakupan 13,7%</span></li>
+      <li><span class="prio-n mono">5</span><span class="prio-name">Manukan Wetan <small>Kec. Tandes</small></span><span class="mono">skor 0,42</span><span class="mono">cakupan 2,9%</span></li>
+    </ol>
+    <p class="finding">Sebaran RTH publik tidak mengikuti tingkat panas dan kerentanan (Spearman ρ = 0,07; p = 0,39), sehingga H1 didukung sebagian. Simolawang dan Sidodadi paling mendesak karena skornya tertinggi dan cakupan pendinginannya 0%</p>
+  </section>
+
+  <!-- 5 VALIDASI -->
+  <section class="chapter" id="validasi">
+    <header class="ch-head">
+      <p class="ch-num">Bab 5</p>
+      <h2>Validasi, ketidakpastian, dan batas klaim</h2>
+      <p class="ch-sum">Data penduduk dua sumber cocok. LST antartahun belum stabil, jadi hotspot dibaca secara relatif</p>
+    </header>
+
+    <h3 class="sub">Penduduk: Disdukcapil vs BPS (2025)</h3>
+    <div class="compare compare-lg">
+      <div><p class="small muted">Disdukcapil · 153 kelurahan</p><p class="mono compare-v">3.004.391</p></div>
+      <div><p class="small muted">BPS · 31 kecamatan</p><p class="mono compare-v">3.003.860</p></div>
+      <div><p class="small muted">Selisih</p><p class="mono compare-v">531 <small>jiwa, 0,02%</small></p></div>
+    </div>
+    <div class="split split-chart">
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Kecamatan dengan selisih</th><th class="r">BPS</th><th class="r">Disdukcapil</th><th class="r">Selisih</th></tr></thead>
+          <tbody class="mono">
+            <tr><td>Pabean Cantian</td><td class="r">72.505</td><td class="r">72.859</td><td class="r">+354</td></tr>
+            <tr><td>Tandes</td><td class="r">90.999</td><td class="r">91.122</td><td class="r">+123</td></tr>
+            <tr><td>Sukomanunggal</td><td class="r">102.681</td><td class="r">102.735</td><td class="r">+54</td></tr>
+          </tbody>
+        </table>
+        <p class="note small">28 dari 31 kecamatan sama persis. Ini pencocokan, bukan validasi independen, karena keduanya data administrasi. Selisih Pabean Cantian mungkin berasal dari penggabungan Perak Timur dan Perak Utara</p>
+      </div>
+      <figure class="fig fig-white zoomable">
+        <img src="assets/img/validasi-suhu.jpg" width="1247" height="622" loading="lazy" alt="Dua grafik garis: suhu udara stasiun BMKG nyaris datar sekitar 28–29,5 °C, sedangkan LST kota naik 2,73 °C ke 2020 lalu turun 0,67 °C">
+        <figcaption>Suhu udara stasiun BMKG berubah ≤ 0,3 °C, sedangkan LST kota naik 2,73 °C (2015–2020) lalu turun 0,67 °C (2020–2025)</figcaption>
+      </figure>
+    </div>
+    <p class="finding">Selisih LST antartahun terlalu besar untuk pemanasan nyata, kemungkinan dipengaruhi tanggal dan kondisi citra. Karena itu hotspot memakai persentil 90 per tahun, dan besar kenaikan suhu mutlak tidak ditafsirkan</p>
+
+    <h3 class="sub">Uji sensitivitas hasil cooling gap</h3>
+    <div class="split split-chart">
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Uji</th><th class="r">Gap sama dengan dasar</th><th>Prioritas 1</th><th class="r">Penduduk tercakup</th></tr></thead>
+          <tbody>
+            <tr class="row-base"><td>Dasar (247 / 290 / 219 m)</td><td class="r mono">40 dari 40</td><td>5</td><td class="r mono">33,88%</td></tr>
+            <tr><td>Jarak −50 m</td><td class="r mono">38 dari 40</td><td>5, tetap</td><td class="r mono">26,58%</td></tr>
+            <tr><td>Jarak +50 m</td><td class="r mono">39 dari 40</td><td>5, tetap</td><td class="r mono">40,94%</td></tr>
+            <tr><td>Jarak awal 100 / 200 / 300 m</td><td class="r mono">32 dari 38</td><td>4, Simokerto keluar</td><td class="r mono">19,98%</td></tr>
+            <tr><td>Median diganti tercile</td><td class="r mono">15 dari 40</td><td>2, Sidodadi dan Simolawang</td><td class="r mono">33,88%</td></tr>
+          </tbody>
+        </table>
+        <p class="note small">Cakupan penduduk berkisar 20–41% menurut jarak, jadi selalu ditulis bersama jaraknya</p>
+      </div>
+      <div>
+        <p class="muted small">Uji unit analisis grid 500 m: % luas kelurahan prioritas 1 yang tetap tertangkap sebagai gap</p>
+        <div class="bars">
+          <div class="bar-row"><span>Simolawang</span><div class="bar-track"><span class="bar bar-heat" style="--v:99"></span></div><span class="mono">99%</span></div>
+          <div class="bar-row"><span>Sidodadi</span><div class="bar-track"><span class="bar bar-heat" style="--v:96"></span></div><span class="mono">96%</span></div>
+          <div class="bar-row"><span>Manukan Wetan</span><div class="bar-track"><span class="bar" style="--v:60"></span></div><span class="mono">60%</span></div>
+          <div class="bar-row"><span>Nyamplungan</span><div class="bar-track"><span class="bar" style="--v:59"></span></div><span class="mono">59%</span></div>
+          <div class="bar-row"><span>Simokerto</span><div class="bar-track"><span class="bar" style="--v:52"></span></div><span class="mono">52%</span></div>
+        </div>
+      </div>
+    </div>
+    <p class="finding">Daftar cooling gap stabil untuk ±50 m, tetapi berubah bila memakai tercile atau grid 500 m. Sidodadi dan Simolawang tetap prioritas di semua uji; Nyamplungan, Manukan Wetan, dan Simokerto lebih mudah bergeser</p>
+
+    <h3 class="sub">Keterbatasan analisis S1</h3>
+    <div class="limits">
+      <div><h4>Data RTH hanya 2025</h4><p>Footprint RTH 2025 dipakai tetap untuk semua tahun, sehingga penambahan atau pengurangan RTH tidak dapat dibuktikan dari data ini</p></div>
+      <div><h4>Komposit citra terbatas</h4><p>Komposit median hanya 3–11 scene per tahun (awan &lt; 10%: 6, 3, 4; awan &lt; 30%: 8, 5, 11). Hasil bisa bergeser bila tanggal citra berbeda</p></div>
+      <div><h4>Resolusi piksel 30 m</h4><p>462 dari 570 poligon RTH publik berukuran &lt; 1 ha, kurang pas untuk piksel Landsat. NDVI &gt; 0,3 juga menangkap pekarangan, sawah, dan tambak</p></div>
+      <div><h4>LST antartahun belum stabil</h4><p>LST kota naik 2,73 °C saat suhu udara hampir tetap. Hotspot memakai persentil 90 relatif per tahun agar tidak bergantung pada kondisi citra</p></div>
+    </div>
+    <aside class="claim">
+      <p class="claim-label">Batas klaim</p>
+      <p>Hasil S1 dibaca sebagai pola relatif, yaitu di mana panas bertahan dan ke mana vegetasi bergerak, bukan sebagai besar pemanasan antartahun atau bukti penambahan RTH</p>
+    </aside>
+  </section>
+
+  <!-- 6 SKENARIO -->
+  <section class="chapter" id="skenario">
+    <header class="ch-head">
+      <p class="ch-num">Bab 6</p>
+      <h2>Tiga skenario penambahan RTH</h2>
+      <p class="ch-sum">Luas yang sama, 10 ha, ditempatkan dengan tiga cara untuk melihat siapa yang mendapat tambahan sejuk</p>
+    </header>
+
+    <div class="scen-cards">
+      <div><span class="tag">a</span><h4>Taman kecil tersebar</h4><p>Taman 0,2–0,5 ha di lahan kosong yang masih ada, maksimal 2 per kelurahan</p></div>
+      <div><span class="tag">b</span><h4>Satu hutan kota besar</h4><p>Satu lahan ≥ 5 ha terdekat ke kluster panas-rentan (High-Low)</p></div>
+      <div><span class="tag">c</span><h4>Koridor pohon peneduh</h4><p>Jalur 10 m di jalan arteri dan kolektor yang melintasi kelurahan cooling gap</p></div>
+    </div>
+
+    <details class="params">
+      <summary>Parameter, sumber lahan, dan asumsi kunci</summary>
+      <div class="params-body">
+        <dl class="facts">
+          <dt>Anggaran luas</dt><dd>10 ha per skenario</dd>
+          <dt>Cooling distance RTH (S2)</dt><dd class="mono">&lt; 1 ha: 236 m · 1–5 ha: 248 m · &gt; 5 ha: 268 m</dd>
+          <dt>Cooling distance koridor</dt><dd>236 m, disamakan dengan RTH &lt; 1 ha</dd>
+          <dt>Kelurahan sasaran</dt><dd>39 kelurahan cooling gap (S3, parameter S2)</dd>
+          <dt>Lahan</dt><dd>RBI 1:25.000 (lahan terbuka, jalan arteri dan kolektor) dan zona RTH RTRW 2025–2045</dd>
+          <dt>Verifikasi</dt><dd>Setiap lokasi dicek dengan citra satelit, 18 kandidat gugur</dd>
+          <dt>Pemilihan</dt><dd>Lokasi yang paling menambah penduduk tercakup dipilih lebih dulu sampai 10 ha</dd>
+          <dt>Indikator</dt><dd>Tambahan penduduk, balita, dan lansia 65+ tercakup; kelurahan yang keluar dari cooling gap dan perubahan Gini; kesesuaian RTRW, kebutuhan lahan, biaya, dan lama pelaksanaan</dd>
+        </dl>
+        <p class="note small">Asumsi kunci: jalur 10 m lebih sempit dari piksel Landsat 30 m, sehingga cooling distance koridor tidak bisa diukur langsung dan diuji sensitivitasnya pada 30–100 m</p>
+      </div>
+    </details>
+
+    <h3 class="sub">Tambahan penduduk tercakup per skenario</h3>
+    <div class="scen-bars">
+      <div class="bar-row bar-row-lg"><span>(a) Taman kecil</span><div class="bar-track"><span class="bar" style="--v:65806;--max:150000"></span></div><span class="mono">+65.806 <small>jiwa</small></span></div>
+      <div class="bar-row bar-row-lg"><span>(b) Hutan kota</span><div class="bar-track"><span class="bar" style="--v:27045;--max:150000"></span></div><span class="mono">+27.045 <small>jiwa</small></span></div>
+      <div class="bar-row bar-row-lg"><span>(c) Koridor peneduh</span><div class="bar-track"><span class="bar bar-green" style="--v:142581;--max:150000"></span></div><span class="mono">+142.581 <small>jiwa</small></span></div>
+    </div>
+
+    <div class="switcher" data-switch="scen">
+      <div class="seg" role="tablist" aria-label="Peta skenario">
+        <button role="tab" aria-selected="true" data-k="a">(a) Taman kecil</button>
+        <button role="tab" aria-selected="false" data-k="b">(b) Hutan kota</button>
+        <button role="tab" aria-selected="false" data-k="c">(c) Koridor</button>
+      </div>
+      <figure class="fig fig-wide zoomable">
+        <img data-src-a="assets/img/sk-taman.jpg" data-src-b="assets/img/sk-hutan.jpg" data-src-c="assets/img/sk-koridor.jpg" src="assets/img/sk-taman.jpg" width="1024" height="724" loading="lazy" alt="Peta skenario penambahan RTH di atas peta suhu permukaan 2025">
+        <figcaption>
+          <span data-cap="a">20 lokasi tersebar di 15 kelurahan, 93% manfaat jatuh di kelurahan cooling gap, tetapi tidak menyentuh Simolawang dan Sidodadi</span>
+          <span data-cap="b">Satu lokasi di Sidotopo–Simokerto. Zona pendinginannya hanya mencakup kelurahan di sekitarnya (+27.045 jiwa)</span>
+          <span data-cap="c">Ruas jalan di Asem Rowo, Simomulyo, Kupang Krajan, dan Kapasan membentuk zona memanjang (+142.581 jiwa)</span>
+        </figcaption>
+      </figure>
+    </div>
+    <p class="finding">Dengan luas yang sama, bentuk dan sebaran RTH menentukan jumlah penduduk yang terjangkau. Keliling yang panjang (koridor, taman tersebar) menjangkau lebih banyak orang daripada satu poligon besar</p>
+
+    <h3 class="sub">Perbandingan trade-off</h3>
+    <div class="table-wrap">
+      <table class="tradeoff">
+        <thead><tr><th>Aspek</th><th>(a) Taman kecil</th><th>(b) Hutan kota</th><th>(c) Koridor pohon peneduh</th></tr></thead>
+        <tbody>
+          <tr><td>Tambahan penduduk tercakup</td><td class="mono">65.806 <small>(6.934/ha)</small></td><td class="mono">27.045 <small>(2.704/ha)</small></td><td class="mono best">142.581 <small>(14.258/ha)</small></td></tr>
+          <tr><td>Manfaat di kel. cooling gap</td><td class="mono best">93%</td><td class="mono">42%</td><td class="mono">74%</td></tr>
+          <tr><td>Kelurahan keluar dari cooling gap</td><td class="mono">9</td><td class="mono">1</td><td class="mono best">16</td></tr>
+          <tr><td>Perubahan indeks Gini</td><td class="mono">0,397 → 0,364 <small>(−0,033)</small></td><td class="mono">0,397 → 0,394 <small>(−0,004)</small></td><td class="mono best">0,397 → 0,361 <small>(−0,037)</small></td></tr>
+          <tr><td>Kesesuaian RTRW</td><td>10% di zona RTH</td><td>0%, lahan KAI</td><td>Di ruang milik jalan</td></tr>
+          <tr><td>Kebutuhan lahan dan biaya</td><td>20 lahan, biaya sedang–tinggi</td><td>1 lahan 10 ha, biaya tinggi</td><td>Rendah bila muat di trotoar</td></tr>
+          <tr><td>Lama pelaksanaan</td><td>1–3 tahun, bertahap</td><td>2–5 tahun</td><td>1–2 tahun, kanopi jadi dalam 5–10 tahun</td></tr>
+          <tr><td>Yang tetap tertinggal</td><td>Simolawang, Sidodadi (tidak ada lahan kosong)</td><td>37 dari 39 kelurahan cooling gap</td><td>Simolawang, Krembangan Utara, Wonokusumo</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="finding">Koridor unggul jumlah penduduk, taman kecil unggul ketepatan sasaran, hutan kota paling mahal dan paling sedikit manfaatnya. Keunggulan koridor bergantung pada asumsi cooling distance 236 m: pada 50 m tambahannya hanya 17.716 jiwa, di bawah hutan kota. Taman kecil lebih pasti, tetapi lahannya tidak ada di kelurahan terpadat</p>
+  </section>
+
+  <!-- 7 REKOMENDASI -->
+  <section class="chapter" id="rekomendasi">
+    <header class="ch-head">
+      <p class="ch-num">Bab 7</p>
+      <h2>Rekomendasi prioritas kelurahan</h2>
+      <p class="ch-sum">Tiap kelurahan prioritas mendapat jenis intervensi yang paling menambah cakupannya, bukan satu skenario untuk semua</p>
+    </header>
+    <p class="note">Delapan kelurahan: lima prioritas 1 (kluster High-Low) dan tiga dengan skor panas-rentan tertinggi. Klik judul kolom angka untuk mengurutkan</p>
+    <div class="table-wrap">
+      <table class="reco sortable" id="reco">
+        <thead><tr>
+          <th>Kelurahan</th>
+          <th class="r"><button data-sort="1">Skor</button></th>
+          <th class="r"><button data-sort="2">% tercakup</button></th>
+          <th class="r"><button data-sort="3">Jiwa/ha</button></th>
+          <th>Rekomendasi</th><th>Oleh siapa</th><th>Prasyarat</th>
+        </tr></thead>
+        <tbody>
+          <tr><td><b>Simolawang</b> <span class="tag tag-sm">P1</span></td><td class="r mono">0,70</td><td class="r mono heat">0%</td><td class="r mono">573</td><td>RTH mikro dan pohon di jalan kampung, taman saku di lahan fasum</td><td>DLH, DPRKPP, Bappeda</td><td>Alokasi RTH di RDTR</td></tr>
+          <tr><td><b>Sidodadi</b> <span class="tag tag-sm">P1</span></td><td class="r mono">0,70</td><td class="r mono heat">0%</td><td class="r mono">444</td><td>Koridor pohon di jalan kolektor (+7.400 jiwa)</td><td>DSDABM, DLH</td><td>Survei trotoar dan utilitas</td></tr>
+          <tr><td><b>Simokerto</b> <span class="tag tag-sm">P1</span></td><td class="r mono">0,46</td><td class="r mono">20,5%</td><td class="r mono">241</td><td>Hutan atau taman kota di lahan hijau koridor rel</td><td>DKPP, DLH, DPRKPP, PT KAI</td><td>Status tanah, kerja sama KAI</td></tr>
+          <tr><td><b>Nyamplungan</b> <span class="tag tag-sm">P1</span></td><td class="r mono">0,43</td><td class="r mono">12,3%</td><td class="r mono">155</td><td>Koridor jalan dan taman kecil</td><td>DSDABM, DLH</td><td>Koordinasi kawasan cagar budaya</td></tr>
+          <tr><td><b>Manukan Wetan</b> <span class="tag tag-sm">P1</span></td><td class="r mono">0,42</td><td class="r mono">2,6%</td><td class="r mono">32</td><td>Jalur hijau antarpabrik bersama industri</td><td>DLH, perusahaan sekitar</td><td>Kesepakatan RTH privat</td></tr>
+          <tr><td><b>Kupang Krajan</b></td><td class="r mono">0,90</td><td class="r mono">14,8%</td><td class="r mono">404</td><td>Koridor pohon peneduh (+14.000 jiwa)</td><td>DSDABM, DLH</td><td>Pilot dan ukur suhu</td></tr>
+          <tr><td><b>Krembangan Utara</b></td><td class="r mono">0,78</td><td class="r mono">13,3%</td><td class="r mono">332</td><td>Taman kecil tepi kanal (+1.600 jiwa)</td><td>DLH, DSDABM</td><td>Penertiban sempadan</td></tr>
+          <tr><td><b>Wonokusumo</b></td><td class="r mono">0,66</td><td class="r mono">5,8%</td><td class="r mono">486</td><td>Taman di lahan kosong bekas bongkaran (+3.900 jiwa)</td><td>DPRKPP, DLH</td><td>Cek kepemilikan lahan</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <aside class="claim">
+      <p class="claim-label">Catatan</p>
+      <p>Simolawang tidak terjangkau skenario mana pun karena tidak ada lahan kosong dan alokasi RTH-nya di RTRW 0%. Kelurahan ini butuh revisi alokasi RTH di RDTR</p>
+    </aside>
+  </section>
+
+  <!-- 8 PUSTAKA -->
+  <section class="chapter" id="pustaka">
+    <header class="ch-head">
+      <p class="ch-num">Bab 8</p>
+      <h2>Daftar pustaka</h2>
+    </header>
+    <ol class="refs">
+      <li>Bowler, D. E., Buyung-Ali, L., Knight, T. M., &amp; Pullin, A. S. (2010). Urban greening to cool towns and cities: A systematic review of the empirical evidence. <i>Landscape and Urban Planning, 97</i>(3), 147–155. <a href="https://doi.org/10.1016/j.landurbplan.2010.05.006">doi.org/10.1016/j.landurbplan.2010.05.006</a></li>
+      <li>Dinas Kependudukan dan Pencatatan Sipil Kota Surabaya. (2025). <i>Jumlah penduduk per kelurahan Kota Surabaya tahun 2025</i> [Data set].</li>
+      <li>Gorelick, N., Hancher, M., Dixon, M., Ilyushchenko, S., Thau, D., &amp; Moore, R. (2017). Google Earth Engine: Planetary-scale geospatial analysis for everyone. <i>Remote Sensing of Environment, 202</i>, 18–27. <a href="https://doi.org/10.1016/j.rse.2017.06.031">doi.org/10.1016/j.rse.2017.06.031</a></li>
+      <li>Hsu, A., Sheriff, G., Chakraborty, T., &amp; Manya, D. (2021). Disproportionate exposure to urban heat island intensity across major US cities. <i>Nature Communications, 12</i>, Article 2721. <a href="https://doi.org/10.1038/s41467-021-22799-5">doi.org/10.1038/s41467-021-22799-5</a></li>
+      <li>Intergovernmental Panel on Climate Change. (2022). <i>Climate change 2022: Impacts, adaptation and vulnerability</i>. Contribution of Working Group II to the Sixth Assessment Report of the IPCC (H.-O. Pörtner et al., Eds.). Cambridge University Press. <a href="https://doi.org/10.1017/9781009325844">doi.org/10.1017/9781009325844</a></li>
+      <li>Kementerian Agraria dan Tata Ruang/Badan Pertanahan Nasional. (2022). <i>Peraturan Menteri ATR/Kepala BPN Nomor 14 Tahun 2022 tentang Penyediaan dan Pemanfaatan Ruang Terbuka Hijau</i>. <a href="https://peraturan.bpk.go.id/Details/255207">peraturan.bpk.go.id/Details/255207</a></li>
+      <li>Mawardi, Y. I., &amp; Hidayati, I. (2025). Pengaruh kerapatan vegetasi terhadap fenomena urban heat island di Kota Surabaya. <i>Plano Madani: Jurnal Perencanaan Wilayah dan Kota, 14</i>(2), 263–271. <a href="https://journal.uin-alauddin.ac.id/index.php/planomadani/article/view/51082">journal.uin-alauddin.ac.id</a></li>
+      <li>Oke, T. R. (1982). The energetic basis of the urban heat island. <i>Quarterly Journal of the Royal Meteorological Society, 108</i>(455), 1–24. <a href="https://doi.org/10.1002/qj.49710845502">doi.org/10.1002/qj.49710845502</a></li>
+      <li>Openshaw, S. (1984). <i>The modifiable areal unit problem</i> (Concepts and Techniques in Modern Geography No. 38). Geo Books.</li>
+      <li>Pemerintah Kota Surabaya. (2022). <i>Peraturan Daerah Kota Surabaya Nomor 2 Tahun 2022 tentang Penggabungan Kelurahan Perak Utara dan Kelurahan Perak Timur pada Kecamatan Pabean Cantian</i>. <a href="https://jdih.surabaya.go.id/peraturan/4125">jdih.surabaya.go.id/peraturan/4125</a></li>
+      <li>Pemerintah Kota Surabaya. (2025a). <i>Peraturan Daerah Kota Surabaya Nomor 3 Tahun 2025 tentang Rencana Tata Ruang Wilayah Kota Surabaya Tahun 2025–2045</i>. <a href="https://jdih.surabaya.go.id/peraturan/4620">jdih.surabaya.go.id/peraturan/4620</a></li>
+      <li>Pemerintah Kota Surabaya. (2025b). <i>Peraturan Wali Kota Surabaya Nomor 42 Tahun 2025 tentang Kedudukan, Susunan Organisasi, Uraian Tugas dan Fungsi, serta Tata Kerja Badan Perencanaan Pembangunan Daerah</i>. <a href="https://jdih.surabaya.go.id/peraturan/4697">jdih.surabaya.go.id/peraturan/4697</a></li>
+      <li>Prayuda, S. S., &amp; Kusuma, M. N. (2024). Analysis of land cover changes to increase land surface temperature in Surabaya using Landsat satellite. <i>Jurnal Meteorologi dan Geofisika, 24</i>(2), 95–104. <a href="https://doi.org/10.31172/jmg.v24i2.968">doi.org/10.31172/jmg.v24i2.968</a></li>
+      <li>Program Studi Perencanaan Wilayah dan Kota, SAPPK ITB. (2026). <i>Kerangka acuan kerja (KAK) UTS dan UAS PL4016 Analitika dan Informatika Perkotaan</i>. Institut Teknologi Bandung.</li>
+      <li>Republik Indonesia. (2007). <i>Undang-Undang Nomor 26 Tahun 2007 tentang Penataan Ruang</i>. Lembaran Negara Republik Indonesia Tahun 2007 Nomor 68.</li>
+      <li>Suara Surabaya. (2022, Februari 17). <i>Semakin asri! Ruang terbuka hijau di Surabaya capai 22 persen</i>. <a href="https://www.suarasurabaya.net/?p=550341">suarasurabaya.net</a></li>
+      <li>U.S. Geological Survey. (n.d.). <i>Landsat Collection 2 Level-2 science products</i>. <a href="https://www.usgs.gov/landsat-missions/landsat-collection-2-level-2-science-products">usgs.gov</a></li>
+      <li>Wolch, J. R., Byrne, J., &amp; Newell, J. P. (2014). Urban green space, public health, and environmental justice: The challenge of making cities 'just green enough'. <i>Landscape and Urban Planning, 125</i>, 234–244. <a href="https://doi.org/10.1016/j.landurbplan.2014.01.017">doi.org/10.1016/j.landurbplan.2014.01.017</a></li>
+      <li>Yu, Z., Guo, X., Jørgensen, G., &amp; Vejre, H. (2017). How can urban green spaces be planned for climate adaptation in subtropical cities? <i>Ecological Indicators, 82</i>, 152–162. <a href="https://doi.org/10.1016/j.ecolind.2017.07.002">doi.org/10.1016/j.ecolind.2017.07.002</a></li>
+    </ol>
+  </section>
+
+  </main>
+</div>
+
+<footer class="foot">
+  <div class="foot-inner">
+    <div>
+      <p class="foot-title">Kelompok 4</p>
+      <p class="muted small">PL4016 Analitika dan Informatika Perkotaan · Institut Teknologi Bandung · 2026</p>
+    </div>
+    <ul class="team">
+      <li>Karina Meriza Azahra <span class="mono">15424083</span></li>
+      <li>Khairandri Nabhan Prawara <span class="mono">15424088</span></li>
+      <li>Rahma Alya <span class="mono">15424097</span></li>
+      <li>Dirk Samuel Ayamiseba <span class="mono">15424099</span></li>
+      <li>Mochamad Raka Herdian <span class="mono">15424097</span></li>
+    </ul>
+  </div>
+</footer>
+
+<dialog class="lightbox" id="lightbox" aria-label="Gambar diperbesar">
+  <button class="lb-close" id="lbClose" aria-label="Tutup">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+  </button>
+  <img id="lbImg" alt="">
+</dialog>
+
+<script src="assets/js/site.js" defer></script>
+</body>
+</html>
